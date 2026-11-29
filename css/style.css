@@ -843,6 +843,10 @@ h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; }
 .footer-bottom { padding: var(--space-lg) 0; text-align: center; font-size: 0.8rem; color: rgba(255,255,255,0.35); }
 .footer-bottom p { margin-bottom: 0.2rem; }
 .footer-credit { font-family: var(--font-serif); font-style: italic; }
+.footer-youtube { margin-top: 0.45rem; }
+.footer-youtube a { color: rgba(255,255,255,0.65); font-size: 0.82rem; transition: color var(--transition-fast); }
+.footer-youtube a:hover { color: #ff4d4d; }
+.footer-youtube i { margin-right: 0.35rem; }
 
 /* === TOAST === */
 .toast { position: fixed; bottom: 2rem; right: 2rem; z-index: 9999; padding: 1rem 1.5rem; background: var(--color-deep); color: var(--color-white); border-radius: var(--border-radius-sm); font-size: 0.9rem; font-weight: 500; box-shadow: 0 8px 32px rgba(0,0,0,0.2); transform: translateY(120px); opacity: 0; transition: var(--transition); }
