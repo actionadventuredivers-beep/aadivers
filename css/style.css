@@ -1081,3 +1081,223 @@ h1, h2, h3, h4 { line-height: 1.2; font-weight: 600; }
 @media (max-width: 768px) {
   .section-wallpaper { background-attachment: scroll; }
 }
+
+/* ============================================================
+   MOBILE-FRIENDLY ADDITIONS (phone + tablet) — appended,
+   desktop rules above are left untouched. These rules only
+   take effect at <= 768px (or on short/landscape viewports and
+   coarse-pointer devices), so the desktop experience is intact.
+   ============================================================ */
+
+/* Notch / home-indicator aware scroll offset (0 on devices without insets) */
+html {
+  scroll-padding-top: calc(var(--nav-height) + env(safe-area-inset-top, 0px));
+}
+
+@media (max-width: 768px) {
+  /* Gently reduce horizontal overflow from long unbroken strings */
+  .section-desc,
+  .site-detail-main p,
+  .story-text p,
+  .review-text,
+  .contact-detail a,
+  .footer-contact p,
+  .footer-brand p,
+  .faq-answer p {
+    overflow-wrap: break-word;
+  }
+
+  /* ---------- Header / safe area ---------- */
+  .navbar {
+    padding-top: env(safe-area-inset-top, 0px);
+    height: calc(var(--nav-height) + env(safe-area-inset-top, 0px));
+  }
+  .nav-links {
+    top: calc(var(--nav-height) + env(safe-area-inset-top, 0px));
+  }
+
+  /* ---------- Mobile menu: keep every link reachable ---------- */
+  .nav-links {
+    max-height: calc(100vh - var(--nav-height) - env(safe-area-inset-top, 0px));
+    max-height: calc(100dvh - var(--nav-height) - env(safe-area-inset-top, 0px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.5rem;
+    padding: 1rem var(--space-md) calc(1.1rem + env(safe-area-inset-bottom, 0px));
+  }
+  .nav-links a {
+    font-size: 1rem;
+    padding: 0.6rem 0.25rem;
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .nav-cta {
+    justify-content: center;
+    padding: 0.7rem 1.25rem !important;
+    min-height: 46px;
+  }
+  .nav-toggle {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    margin-right: -6px;
+  }
+  .nav-logo { min-height: 44px; min-width: 44px; justify-content: center; }
+
+  /* ---------- Hero: gutters + compact vertical rhythm ---------- */
+  .hero-content {
+    padding: calc(var(--nav-height) + 2.1rem) var(--space-md) 3rem;
+    gap: 1.5rem;
+  }
+  .hero-badges { margin-bottom: 1rem; }
+  .hero-subtitle { margin-bottom: 1.5rem; }
+  .hero-proof { width: min(100%, 560px); padding: 1.15rem; }
+  .hero-stats { gap: 0.75rem; padding-bottom: 0.9rem; }
+  .hero-pro-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  .pro-stat { padding: 0.5rem; font-size: 0.66rem; }
+  .hero-ctas .btn { min-height: 48px; }
+  .hero-quicklinks a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* ---------- Touch targets ---------- */
+  .filter-btn { min-height: 44px; padding: 0.6rem 1.1rem; }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 0.92rem;
+  }
+  .footer-links ul li { margin-bottom: 0; }
+  .footer-youtube a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-social a { width: 44px; height: 44px; }
+  .contact-social a { width: 46px; height: 46px; }
+  .contact-detail a { display: inline-flex; align-items: center; min-height: 40px; }
+  .reviews-cta a,
+    .conservation-link,
+  .wallpaper-faq .faq-answer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* ---------- Forms: stop iOS focus-zoom (needs >=16px) ---------- */
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-size: 1rem;
+    min-height: 48px;
+    padding: 0.8rem 1rem;
+  }
+  .form-group textarea { min-height: 120px; }
+  .form-checkbox input { width: 22px; height: 22px; flex: 0 0 22px; }
+  .form-checkbox label { font-size: 0.9rem; padding-top: 0.15rem; }
+  .contact-form .btn-full { min-height: 50px; }
+
+  /* ---------- Dive-site accordion ---------- */
+  .site-video-bg { display: none; max-width: 100%; height: auto; }
+  .site-photo-img, .welcome-img, .gallery-img, .team-img { background-image: linear-gradient(135deg, #0d4a7a, #1a7a9a); }
+  .img-fallback { background-size: cover !important; background-position: center !important; }
+  .map-container iframe { max-width: 100%; }
+  .site-accordion-inner { padding: var(--space-md); }
+  .site-accordion-preview { padding: var(--space-md); }
+  .site-book-btn { width: 100%; min-height: 48px; }
+
+  /* ---------- Fixed floating controls ---------- */
+  .dark-toggle {
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    left: calc(1rem + env(safe-area-inset-left, 0px));
+  }
+  .toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 0.9rem 1rem;
+  }
+  .ambient-toggle {
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* ---------- Misc mobile polish ---------- */
+  .section-header { margin-bottom: var(--space-xl); }
+  .welcome-features { gap: 0.65rem; }
+  .w-feature { min-height: 40px; }
+  .site-accordion-meta { gap: 0.5rem 0.85rem; font-size: 0.78rem; }
+  .team-photo { width: 140px; height: 140px; }
+  .footer { padding-top: var(--space-xl); }
+  .footer-bottom { padding-bottom: calc(var(--space-lg) + 56px); }
+
+  /* Slightly calmer decorative motion on phones (battery/scroll cost) */
+}
+
+/* Narrow phones */
+@media (max-width: 480px) {
+  .hero-title { font-size: clamp(1.95rem, 10vw, 2.7rem); }
+  .hero-subtitle { font-size: 0.98rem; }
+  .hero-badges { gap: 0.4rem; }
+  .hero-badge { font-size: 0.6rem; padding: 0.4rem 0.75rem; }
+  .hero-pro-stats { grid-template-columns: 1fr; }
+  .site-detail-sidebar .condition-item { padding: 0.6rem 0.8rem; }
+  .site-photos { gap: 0.4rem; }
+  .season-chart { height: 96px; }
+  .depth-profile { height: 100px; }
+  .contact-social { flex-wrap: wrap; }
+  .footer-social { flex-wrap: wrap; }
+  .btn { padding: 0.85rem 1.35rem; }
+  .reviews-cta { font-size: 0.85rem; }
+}
+
+/* Very small / short screens: keep the hero usable without the proof card */
+@media (max-width: 380px) {
+  .hero-stats { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .stat-number { font-size: 1.35rem; }
+  .hero-proof { padding: 1rem; }
+  .site-accordion-name { font-size: 1.15rem; }
+}
+
+/* Short viewports (landscape phones): don't let hero decoration crowd content */
+@media (max-height: 520px) and (max-width: 900px) {
+  .hero { min-height: 100svh; }
+  .hero-content { padding-top: calc(var(--nav-height) + 1rem); padding-bottom: 2rem; gap: 1rem; }
+  .hero-proof { display: none; }
+  .hero-scroll { display: none; }
+  .hero-title { font-size: clamp(1.8rem, 8vw, 2.6rem); }
+  .light-beam { display: none; }
+}
+
+/* Touch devices: avoid sticky hover transforms and pointer-only effects */
+@media (hover: none) and (pointer: coarse) {
+  .site-photo-img:hover,
+  .gallery-img:hover,
+  .pricing-card:hover,
+  .review-card:hover,
+  .team-card:hover,
+  .marine-card:hover,
+  .conservation-card:hover,
+  .trip-card:hover,
+  .timeline-content:hover,
+  .footer-social a:hover,
+  .contact-social a:hover {
+    transform: none;
+  }
+  .nav-links a:hover::after { width: 0; }
+  .nav-links a.active::after { width: 100%; }
+  .tilt-card,
+  .tilt-card.tilt-active { transform: none !important; }
+}
+
+/* Standalone PWA: respect the home indicator under every screen */
+@media (display-mode: standalone) {
+  .footer-bottom { padding-bottom: calc(var(--space-lg) + env(safe-area-inset-bottom, 0px)); }
+}

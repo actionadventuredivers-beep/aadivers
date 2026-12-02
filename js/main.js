@@ -30,14 +30,39 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============ HERO AMBIENT SOUND ============
   const ambientAudio = document.getElementById('heroAmbient');
   const ambientToggle = document.getElementById('ambientToggle');
+  const ambientConsent = document.getElementById('ambientConsent');
+  const ambientConsentPlay = document.getElementById('ambientConsentPlay');
+  const ambientConsentSkip = document.getElementById('ambientConsentSkip');
+  const ambientPreferenceKey = 'aad-underwater-music';
 
   if (ambientAudio && ambientToggle) {
     const targetVolume = 0.32;
     const ambientLabel = ambientToggle.querySelector('.ambient-toggle-label');
     const ambientIcon = ambientToggle.querySelector('i');
     let ambientEnabled = false;
+    let ambientStarting = false;
     let ambientFadeTimer = 0;
     let ambientRequest = 0;
+
+    const readPreference = () => {
+      try {
+        return localStorage.getItem(ambientPreferenceKey);
+      } catch {
+        return null;
+      }
+    };
+
+    const savePreference = (value) => {
+      try {
+        localStorage.setItem(ambientPreferenceKey, value);
+      } catch {
+        // Local storage may be unavailable; the visible toggle still works for this visit.
+      }
+    };
+
+    const hideConsent = () => {
+      if (ambientConsent) ambientConsent.hidden = true;
+    };
 
     const setAmbientUi = (playing) => {
       ambientToggle.setAttribute('aria-pressed', String(playing));
@@ -69,54 +94,97 @@ document.addEventListener('DOMContentLoaded', () => {
       step();
     };
 
-    const startAmbient = () => {
+    const startAmbient = ({ quiet = false, remember = true, showPending = true } = {}) => {
       const request = ++ambientRequest;
-      ambientEnabled = true;
-      setAmbientUi(true);
+      ambientStarting = true;
+      if (showPending) {
+        ambientEnabled = true;
+        setAmbientUi(true);
+      }
       ambientAudio.volume = 0;
-      fadeAmbient(targetVolume);
-      ambientAudio.play().catch(() => {
+      ambientAudio.play().then(() => {
         if (request !== ambientRequest) return;
+        ambientStarting = false;
+        ambientEnabled = true;
+        setAmbientUi(true);
+        fadeAmbient(targetVolume);
+        if (remember) savePreference('on');
+      }).catch(() => {
+        if (request !== ambientRequest) return;
+        ambientStarting = false;
         ambientEnabled = false;
         setAmbientUi(false);
         clearTimeout(ambientFadeTimer);
         ambientAudio.pause();
-        showToast('Underwater music could not start. Tap the button again after interacting with the page.', 'error');
+        if (!quiet) showToast('Underwater music could not start. Tap the button again after interacting with the page.', 'error');
       });
     };
 
-    const stopAmbient = () => {
+    const stopAmbient = ({ remember = false } = {}) => {
       ambientRequest += 1;
+      ambientStarting = false;
       ambientEnabled = false;
       setAmbientUi(false);
       fadeAmbient(0, () => ambientAudio.pause());
+      if (remember) savePreference('off');
     };
 
     ambientAudio.volume = 0;
+    setAmbientUi(false);
+
     ambientToggle.addEventListener('click', () => {
-      if (ambientEnabled || !ambientAudio.paused) {
-        stopAmbient();
+      hideConsent();
+      if (ambientEnabled || ambientStarting || !ambientAudio.paused) {
+        stopAmbient({ remember: true });
       } else {
-        startAmbient();
+        startAmbient({ quiet: false, remember: true, showPending: true });
       }
     });
 
+    if (ambientConsentPlay) {
+      ambientConsentPlay.addEventListener('click', () => {
+        hideConsent();
+        startAmbient({ quiet: false, remember: true, showPending: true });
+      });
+    }
+
+    if (ambientConsentSkip) {
+      ambientConsentSkip.addEventListener('click', () => {
+        savePreference('off');
+        hideConsent();
+        setAmbientUi(false);
+      });
+    }
+
     ambientAudio.addEventListener('error', () => {
+      ambientRequest += 1;
+      ambientStarting = false;
       ambientEnabled = false;
+      clearTimeout(ambientFadeTimer);
       setAmbientUi(false);
     });
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden && ambientEnabled) stopAmbient();
+      if (document.hidden && (ambientEnabled || ambientStarting)) stopAmbient();
     });
 
     const heroSection = document.querySelector('.hero');
     if (heroSection && 'IntersectionObserver' in window) {
       const ambientObserver = new IntersectionObserver((entries) => {
         const visible = entries.some(entry => entry.isIntersecting);
-        if (!visible && ambientEnabled) stopAmbient();
+        if (!visible && (ambientEnabled || ambientStarting)) stopAmbient();
       }, { threshold: 0.15 });
       ambientObserver.observe(heroSection);
+    }
+
+    const preference = readPreference();
+    if (preference === 'on') {
+      hideConsent();
+      startAmbient({ quiet: true, remember: false, showPending: false });
+    } else if (preference === 'off') {
+      hideConsent();
+    } else if (ambientConsent) {
+      ambientConsent.hidden = false;
     }
   }
 
@@ -124,28 +192,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const navbar = document.getElementById('navbar');
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
-  const navAnchors = navLinks.querySelectorAll('a');
+  const navAnchors = navLinks ? navLinks.querySelectorAll('a') : [];
 
-  navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('active');
-    navLinks.classList.toggle('open');
-    document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
-  });
+  if (navToggle && navLinks) {
+    const setMenuOpen = (open) => {
+      navToggle.classList.toggle('active', open);
+      navLinks.classList.toggle('open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
 
-  navAnchors.forEach(link => {
-    link.addEventListener('click', () => {
-      navToggle.classList.remove('active');
-      navLinks.classList.remove('open');
-      document.body.style.overflow = '';
+    navToggle.addEventListener('click', () => {
+      setMenuOpen(!navLinks.classList.contains('open'));
     });
-  });
 
-  let lastScroll = 0;
-  window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    navbar.classList.toggle('scrolled', currentScroll > 50);
-    lastScroll = currentScroll;
-  });
+    navAnchors.forEach(link => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) setMenuOpen(false);
+    });
+
+    // If the viewport grows past the mobile breakpoint while the menu is open,
+    // release the body scroll lock so desktop is never left unscrollable.
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && navLinks.classList.contains('open')) setMenuOpen(false);
+    });
+  }
+
+  if (navbar) {
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      navbar.classList.toggle('scrolled', currentScroll > 50);
+      lastScroll = currentScroll;
+    });
+  }
 
   const sections = document.querySelectorAll('section[id]');
   function updateActiveNav() {
@@ -244,7 +327,12 @@ document.addEventListener('DOMContentLoaded', () => {
   marineCards.forEach(card => { card.style.transition = 'opacity 0.3s ease, transform 0.3s ease'; });
 
   // ============ 3D TILT EFFECT ON CARDS ============
-  const tiltCards = document.querySelectorAll('.site-accordion-item, .pricing-card, .review-card, .team-card, .marine-card, .conservation-card');
+  // Touch screens have no pointer to track; skip the tilt so taps never leave
+  // a card stuck in a rotated state on mobile.
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const tiltCards = canHover
+    ? document.querySelectorAll('.site-accordion-item, .pricing-card, .review-card, .team-card, .marine-card, .conservation-card')
+    : [];
   tiltCards.forEach(card => {
     card.classList.add('tilt-card');
     card.addEventListener('mousemove', (e) => {
@@ -351,6 +439,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============ TOAST ============
   function showToast(message, type = 'info') {
     const toast = document.getElementById('toast');
+    if (!toast) return;
     toast.textContent = message;
     toast.className = 'toast visible ' + type;
     clearTimeout(toast._timeout);
