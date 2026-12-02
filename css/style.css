@@ -1146,6 +1146,16 @@ html {
     justify-content: center;
     margin-right: -6px;
   }
+  .nav-toggle::after {
+    content: 'Menu';
+    font-family: var(--font-sans);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-white);
+    line-height: 1;
+  }
   .nav-logo { min-height: 44px; min-width: 44px; justify-content: center; }
 
   /* ---------- Hero: gutters + compact vertical rhythm ---------- */
