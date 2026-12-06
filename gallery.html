@@ -163,5 +163,32 @@
 
   <!-- Scripts -->
   <script src="js/main.js"></script>
+
+  <!-- Clair — AI dive assistant (Cloudflare Worker backend). -->
+  <script>
+    window.ClairConfig = {
+      endpoint: "https://clair-proxy.wentlandwordsworth.workers.dev/chat",
+      title: "Clair",
+      subtitle: "Virtual assistant · Action Adventure Divers",
+      greeting: "Hi, I am Clair — the dive assistant for Action Adventure Divers. Ask me about prices, dive sites, courses, or opening hours.",
+      avatarUrl: "images/logo1.jpeg",
+      accent: "#2FD8C4",
+      teaser: "Planning a dive? Ask me about prices, sites or courses.",
+      teaserDelay: 4500,
+      quickReplies: [
+        "How much is a two-tank dive?",
+        "What dive sites do you run?",
+        "I have asthma — can I dive?",
+        "Are you open Saturdays?"
+      ],
+      contact: {
+        phone: "+1 (758) 485-1317",
+        tel: "+17584851317",
+        email: "info@aadivers.net",
+        bookUrl: "index.html#contact"
+      }
+    };
+  </script>
+  <script src="https://clair-proxy.wentlandwordsworth.workers.dev/widget.js" defer></script>
 </body>
 </html>
