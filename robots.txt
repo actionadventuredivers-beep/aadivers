@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aadivers.net/sitemap.xml
+Sitemap: https://actionadventuredivers-beep.github.io/aadivers/sitemap.xml
 
 # Disallow admin or private paths
 Disallow: /private/

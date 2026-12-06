@@ -2,31 +2,31 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://aadivers.net/</loc>
+    <loc>https://actionadventuredivers-beep.github.io/aadivers/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://aadivers.net/images/welcome-bg.jpg</image:loc>
+      <image:loc>https://actionadventuredivers-beep.github.io/aadivers/images/welcome-bg.jpg</image:loc>
       <image:title>Soufrière Bay, St. Lucia</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://aadivers.net/images/og-cover.jpg</image:loc>
+      <image:loc>https://actionadventuredivers-beep.github.io/aadivers/images/og-cover.jpg</image:loc>
       <image:title>Diving the reefs of Soufrière, St. Lucia</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://aadivers.net/gallery.html</loc>
+    <loc>https://actionadventuredivers-beep.github.io/aadivers/gallery.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://aadivers.net/images/og-cover.jpg</image:loc>
+      <image:loc>https://actionadventuredivers-beep.github.io/aadivers/images/og-cover.jpg</image:loc>
       <image:title>Underwater photo gallery — Action Adventure Divers</image:title>
     </image:image>
   </url>
   <url>
-    <loc>https://aadivers.net/game/index.html</loc>
+    <loc>https://actionadventuredivers-beep.github.io/aadivers/game/index.html</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
