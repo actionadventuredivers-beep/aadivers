@@ -271,7 +271,7 @@
 
   // ---- State ----
   var STORE_KEY = 'clair.thread.v1';
-  var state = { messages: [], busy: false, open: false, abort: null, greeted: false, initialized: false };
+  var state = { messages: [], busy: false, open: false, abort: null, greeted: false, initialized: false, handedOff: false };
   var timers = {};
 
   // ---- Utils ----
@@ -329,14 +329,20 @@
     return node;
   }
 
-  function addHandoff(reason) {
+  function addHandoff(reason, userText) {
+    var digits = String(CFG.contact.tel || '').replace(/[^\d]/g, '');
+    var base = 'https://wa.me/' + digits;
+    var prefill = '';
+    if (userText && String(userText).trim()) {
+      var msg = "Hi, I'm interested via the website chat (Clair). I asked: " + String(userText).trim().slice(0, 200);
+      prefill = '?text=' + encodeURIComponent(msg);
+    }
     var card = document.createElement('div');
     card.className = 'hf';
     card.innerHTML =
-      '<div class="t">Talk to the team</div>' +
-      esc(reason || "Chester and the crew can help with that directly — they answer within about 2 hours on business days.") +
-      '<div><a href="https://wa.me/' + esc(CFG.contact.tel.replace(/[^\d]/g, '')) +
-      '" target="_blank" rel="noopener">WhatsApp ' + esc(CFG.contact.phone) + '</a>' +
+      '<div class="t">Talk to the team (WhatsApp)</div>' +
+      esc(reason || "Our team can take it from here on WhatsApp (best for booking/availability). If you want a live call, open WhatsApp and tap the call icon.") +
+      '<div><a href="' + base + prefill + '" target="_blank" rel="noopener">WhatsApp ' + esc(CFG.contact.phone) + '</a>' +
       '<a href="mailto:' + esc(CFG.contact.email) + '">Email us</a>' +
       '<a href="' + esc(CFG.contact.bookUrl) + '">Booking form</a></div>';
     el.log.appendChild(card);
@@ -533,11 +539,63 @@
   }
 
   // ---- Send / Receive (with FAQ cache check) ----
-  function syncSend() { el.send.disabled = state.busy || !el.input.value.trim(); }
+  function syncSend() { el.send.disabled = state.busy || state.handedOff || !el.input.value.trim(); }
+
+  function detectHandoffIntent(text) {
+    var s = String(text || '').toLowerCase();
+    return /\b(book|booking|reserve|reservation|availability|available\s+on|schedule|dates?\s+for)\b/.test(s)
+      || /\bwant to (dive|book|go|reserve)\b/.test(s)
+      || /\b(let's|lets)\s+book\b/.test(s)
+      || /\bready to book\b/.test(s)
+      || /\btalk to (someone|a person|human|team|staff)\b/.test(s)
+      || /\b(speak to|call me|whatsapp me|contact (me|you) now|talk on whatsapp)\b/.test(s)
+      || /\btalk to someone on whatsapp\b/.test(s);
+  }
+
+  function doHandoff(userText) {
+    if (state.handedOff) return;
+    hideTeaser();
+    setChips([]);
+
+    var polite =
+      "Thanks for reaching out to Action Adventure Divers. I'm glad I could help so far. " +
+      "For the fastest personal help (booking, availability, or anything specific), I'll connect you with our team on WhatsApp now. " +
+      "Tap the button below to continue in WhatsApp — a team member will take it from there. I'll step away so you get live help.";
+    addMessage('assistant', polite);
+    state.messages.push({ role: 'assistant', content: polite });
+    save();
+    document.dispatchEvent(new CustomEvent('clair:message', { detail: { role: 'assistant', text: polite } }));
+
+    addHandoff(
+      "Our team replies quickly on WhatsApp (business days). If you want a live call, open WhatsApp and tap the call icon.",
+      userText
+    );
+
+    state.handedOff = true;
+    state.busy = true;
+    el.input.disabled = true;
+    el.input.placeholder = 'Continued on WhatsApp';
+    el.send.disabled = true;
+    document.dispatchEvent(new CustomEvent('clair:handoff', { detail: { fromText: userText || '' } }));
+  }
 
   function send(raw) {
     var text = String(raw || '').trim();
-    if (!text || state.busy) return;
+    if (!text || state.busy || state.handedOff) return;
+
+    if (detectHandoffIntent(text)) {
+      hideTeaser();
+      el.input.value = '';
+      autoGrow();
+      syncSend();
+      setChips([]);
+      addMessage('user', text);
+      state.messages.push({ role: 'user', content: text });
+      save();
+      document.dispatchEvent(new CustomEvent('clair:message', { detail: { role: 'user', text: text } }));
+      doHandoff(text);
+      return;
+    }
 
     // FAQ CACHE CHECK — Zero-token response for verified answers
     var cached = checkFAQCache(text);
@@ -684,10 +742,19 @@
 
   function reset() {
     if (state.abort) state.abort.abort();
-    state.busy = false; state.messages = []; state.greeted = false;
-    el.log.innerHTML = ''; setChips([]); setTyping(false); syncSend();
+    state.busy = false;
+    state.messages = [];
+    state.greeted = false;
+    state.handedOff = false;
+    el.input.disabled = false;
+    el.input.placeholder = 'Ask about courses, dives or booking…';
+    el.log.innerHTML = '';
+    setChips([]);
+    setTyping(false);
+    syncSend();
     try { sessionStorage.removeItem(STORE_KEY); } catch (e) {}
-    greet(); el.input.focus();
+    greet();
+    el.input.focus();
   }
 
   // ---- Teaser ----
