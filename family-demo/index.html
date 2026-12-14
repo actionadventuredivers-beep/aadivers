@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>document.documentElement.classList.add("js");</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Scuba Diving — Action Adventure Divers (Demo Model)</title>
+  <meta name="description" content="A glowing, family-based scuba diving demo for Action Adventure Divers, Soufrière, St. Lucia. Junior programs, family packages, living-reef gallery, certificate celebration." />
+  <meta name="theme-color" content="#04121f" />
+  <meta property="og:title" content="Scuba Diving for the Whole Family — Action Adventure Divers" />
+  <meta property="og:description" content="One price, one boat, one family. A family-based diving concept for Soufrière, St. Lucia." />
+  <meta property="og:image" content="images/reef-poster.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/jpeg" href="images/logo1.jpeg" />
+  <link rel="preload" as="image" href="images/hero-bg-poster.jpg" />
+  <!-- DEMO NOTICE: Local demonstration model. Hero footage &amp; graphics from the E: drive; brand graphics from the live AADivers site. -->
+</head>
+<body>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <!-- ============ DEPTH GAUGE (fixed) ============ -->
+  <aside class="depth-gauge" aria-hidden="true">
+    <div class="depth-label-top">DEPTH</div>
+    <div class="depth-rail">
+      <div class="depth-fill" id="depthFill"></div>
+      <div class="depth-marker" id="depthMarker"></div>
+      <span class="depth-tick t1">30m</span>
+      <span class="depth-tick t2">20m</span>
+      <span class="depth-tick t3">10m</span>
+      <span class="depth-tick t4">0m</span>
+    </div>
+    <div class="depth-readout"><span id="depthValue">0</span><small>m</small></div>
+  </aside>
+
+  <!-- ============ DEMO BANNER ============ -->
+  <div class="demo-banner">
+    <span class="demo-tag"><i class="fas fa-flask"></i> DEMONSTRATION MODEL</span>
+    <span class="demo-sub">Family-based scuba diving concept &bull; Action Adventure Divers, Soufrière, St. Lucia</span>
+    <a href="https://actionadventuredivers-beep.github.io/aadivers/" class="demo-live" target="_blank" rel="noopener">View live site <i class="fas fa-arrow-up-right-from-square"></i></a>
+  </div>
+
+  <!-- ============ NAV ============ -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-mark"><img src="images/logo1.jpeg" alt="Action Adventure Divers logo" class="logo-img" /></span>
+        <span class="logo-text">Action Adventure Divers</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#family">Family Model</a></li>
+        <li><a href="#junior">Junior Programs</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="#reef">Living Reef</a></li>
+        <li><a href="#team">The Family</a></li>
+        <li><a href="#contact" class="nav-cta">Book Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero-media">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="images/hero-bg-poster.jpg" aria-hidden="true">
+        <source src="video/hero-loop.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-lighting" aria-hidden="true">
+        <span class="hero-glow hero-glow--surface"></span>
+        <span class="hero-glow hero-glow--reef"></span>
+        <span class="light-beam light-beam--1"></span>
+        <span class="light-beam light-beam--2"></span>
+        <span class="light-beam light-beam--3"></span>
+        <span class="light-beam light-beam--4"></span>
+      </div>
+      <div class="aurora" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+      </div>
+      <div class="hero-tint"></div>
+      <div class="hero-light" aria-hidden="true"></div>
+      <div class="god-rays" aria-hidden="true"></div>
+      <div class="caustics" aria-hidden="true"></div>
+      <canvas class="bubble-canvas" id="bubbleCanvas" aria-hidden="true"></canvas>
+      <div class="hero-vignette"></div>
+    </div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="hero-eyebrow"><span class="pulse-dot"></span> Soufrière, St. Lucia &middot; Family-run since 2002</span>
+        <div class="hero-badges">
+          <span class="hero-badge"><i class="fas fa-certificate"></i> PADI 5-Star Dive Center</span>
+          <span class="hero-badge family"><i class="fas fa-users"></i> Families Welcome</span>
+          <span class="hero-badge"><i class="fas fa-child"></i> Junior Programs from Age 8</span>
+        </div>
+        <h1 class="hero-title">Scuba diving<br /><span class="text-shimmer">for the whole family</span></h1>
+        <p class="hero-subtitle">One price, one boat, one family. Parents certify, kids take their first bubbles, non-divers snorkel the same reef &mdash; and everyone comes up with a story worth framing.</p>
+        <div class="hero-ctas">
+          <a href="#packages" class="btn btn-primary" data-magnetic>See Family Packages <i class="fas fa-arrow-right"></i></a>
+          <a href="#calculator" class="btn btn-ghost" data-magnetic>Estimate Your Day</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number"><span data-count="8" data-suffix="+">0</span></span>
+            <span class="stat-label">Minimum junior age</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number"><span data-count="3">0</span></span>
+            <span class="stat-label">Family segments</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number"><span data-prefix="$" data-count="480">0</span></span>
+            <span class="stat-label">Family two-tank</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-controls">
+      <button class="ambient-toggle" id="ambientToggle" type="button" aria-pressed="false" aria-label="Turn underwater soundscape on">
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="ambient-toggle-label" id="ambientLabel">Soundscape off</span>
+      </button>
+      <a href="#family" class="hero-scroll" aria-label="Scroll to family model">
+        <span>Dive in</span><i class="fas fa-chevron-down"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ FAMILY MODEL ============ -->
+  <section class="section section-family" id="family">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">The Family Concept</span>
+        <h2 class="section-title">One Price, One Boat, <em>One Family</em></h2>
+        <p class="section-desc">Instead of selling to the individual diver, the family model re-segments the operation around the family unit. Parents dive or certify, kids join junior programs, non-divers snorkel &mdash; and everyone books together.</p>
+      </div>
+
+      <div class="segment-grid">
+        <article class="glow-card segment-card" data-reveal data-tilt style="--i:0">
+          <div class="segment-icon icon-teal"><i class="fas fa-tachometer-alt"></i></div>
+          <h3>Diving Family</h3>
+          <p>Everyone is certified and ready to splash together.</p>
+          <ul class="tick-list">
+            <li>Family Two-Tank Package</li>
+            <li>Advanced Open Water (parents)</li>
+            <li>Nitrox fills</li>
+          </ul>
+        </article>
+        <article class="glow-card segment-card" data-reveal data-tilt style="--i:1">
+          <div class="segment-icon icon-gold"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Learning Family</h3>
+          <p>Parents certify while kids climb the junior ladder.</p>
+          <ul class="tick-list">
+            <li>Open Water / Referral (adults)</li>
+            <li>Junior Open Water (10&ndash;14)</li>
+            <li>Seal Team / Bubblemaker (8+)</li>
+          </ul>
+        </article>
+        <article class="glow-card segment-card" data-reveal data-tilt style="--i:2">
+          <div class="segment-icon icon-coral"><i class="fas fa-fish"></i></div>
+          <h3>Mixed Family</h3>
+          <p>Some dive, some snorkel &mdash; one boat trip together.</p>
+          <ul class="tick-list">
+            <li>Discover Scuba (diving adults)</li>
+            <li>Snorkelling add-on (non-divers)</li>
+            <li>Bubblemaker (young kids)</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="motivation glow-card" data-reveal>
+        <div class="motivation-badge"><i class="fas fa-award"></i></div>
+        <div class="motivation-body">
+          <h3>Why a family model?</h3>
+          <p>A CTV News report, <em>&ldquo;Child, 10, celebrate Scuba diving certificate,&rdquo;</em> shows a 10-year-old earning and celebrating a scuba certificate &mdash; direct evidence that certification is a celebratory family milestone. Parents pay not just for the dive, but for the memory: a framed certificate, a celebration photo, and an instructor-signed logbook.</p>
+          <a href="https://www.youtube.com/watch?v=Ob2ofAxC6RA" target="_blank" rel="noopener" class="btn btn-ghost btn-small">Watch the inspiration <i class="fas fa-play"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DIVE MOMENTS / VIDEO BAND ============ -->
+  <section class="video-band" aria-label="Dive moments">
+    <video class="band-video" autoplay muted loop playsinline preload="none" poster="images/reef-poster.jpg" aria-hidden="true">
+      <source src="video/reef-loop.mp4" type="video/mp4" />
+    </video>
+    <div class="band-tint"></div>
+    <div class="band-content container" data-reveal>
+      <span class="section-tag light">Into the blue together</span>
+      <h2 class="band-title">The reef is the best classroom.</h2>
+      <p class="band-sub">Turtles, eels, and a coral garden a few fin-kicks from the beach. Below the surface there are no screens &mdash; just a family, weightless, pointing at the same thing.</p>
+      <div class="band-stats">
+        <div><strong>3&ndash;18&nbsp;m</strong><span>Gentle shallow reefs</span></div>
+        <div><strong>8&nbsp;yrs+</strong><span>Junior on-ramp</span></div>
+        <div><strong>1&nbsp;boat</strong><span>Divers &amp; snorkellers</span></div>
+      </div>
+    </div>
+    <div class="band-wave" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ JUNIOR PROGRAMS ============ -->
+  <section class="section section-junior" id="junior">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">Junior On-Ramp</span>
+        <h2 class="section-title">Kids Welcome from Age 8</h2>
+        <p class="section-desc">PADI junior programs run in confined water or gentle shallow reefs with parental approval. Fairyland and Anse Chastanet Reef (3&ndash;18&nbsp;m) are ideal for first bubbles.</p>
+      </div>
+      <div class="junior-grid">
+        <article class="glow-card junior-card" data-reveal data-tilt style="--i:0">
+          <div class="junior-media" style="background-image:url('images/opt/junior-bubblemaker.jpg')">
+            <span class="junior-badge">Age 8+</span>
+            <span class="junior-shade"></span>
+          </div>
+          <div class="junior-body">
+            <h3>PADI Bubblemaker</h3>
+            <p class="junior-desc">First breaths underwater in water shallower than 2&nbsp;m / 6&nbsp;ft. Pool or confined water. No experience needed; parental approval required.</p>
+            <div class="junior-price"><span class="price">$60</span><span class="per">/ child</span></div>
+            <ul class="mini-list">
+              <li><i class="fas fa-check"></i> Confined water only</li>
+              <li><i class="fas fa-check"></i> Max depth 2&nbsp;m</li>
+              <li><i class="fas fa-check"></i> Parental approval</li>
+            </ul>
+          </div>
+        </article>
+        <article class="glow-card junior-card" data-reveal data-tilt style="--i:1">
+          <div class="junior-media" style="background-image:url('images/opt/junior-sealteam.jpg')">
+            <span class="junior-badge">Age 8+</span>
+            <span class="junior-shade"></span>
+          </div>
+          <div class="junior-body">
+            <h3>PADI Seal Team</h3>
+            <p class="junior-desc">Pool-based AquaMissions: buoyancy, navigation, environmental awareness, and more. Action-packed fun for kids comfortable in the water.</p>
+            <div class="junior-price"><span class="price">$90</span><span class="per">/ child</span></div>
+            <ul class="mini-list">
+              <li><i class="fas fa-check"></i> Pool AquaMissions</li>
+              <li><i class="fas fa-check"></i> Buoyancy &amp; navigation</li>
+              <li><i class="fas fa-check"></i> Parental approval</li>
+            </ul>
+          </div>
+        </article>
+        <article class="glow-card junior-card" data-reveal data-tilt style="--i:2">
+          <div class="junior-media" style="background-image:url('images/opt/junior-juniorow.jpg')">
+            <span class="junior-badge">Age 10&ndash;14</span>
+            <span class="junior-shade"></span>
+          </div>
+          <div class="junior-body">
+            <h3>Junior Open Water</h3>
+            <p class="junior-desc">Full junior certification (depths 12&ndash;18&nbsp;m by age). Upgrades to full Open Water at 15 without retraining. Dives with a certified adult.</p>
+            <div class="junior-price"><span class="price">$340</span><span class="per">/ junior</span></div>
+            <ul class="mini-list">
+              <li><i class="fas fa-check"></i> Junior certification</li>
+              <li><i class="fas fa-check"></i> 12&ndash;18&nbsp;m depth cap</li>
+              <li><i class="fas fa-check"></i> Certified adult required</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <p class="evidence-note" data-reveal><i class="fas fa-shield-halved"></i> <strong>Warrant:</strong> Bubblemaker &amp; Seal Team ages/depths are PADI-published (<span class="w w1">W1</span>); Junior Open Water ages/depths are trained knowledge (<span class="w w3">W3</span>) &mdash; confirm against current PADI standards before customer-facing use. New-product prices are model assumptions (<span class="w w5">W5</span>).</p>
+    </div>
+  </section>
+
+  <!-- ============ PACKAGES ============ -->
+  <section class="section section-packages" id="packages">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">Family Packages</span>
+        <h2 class="section-title">Packages Built for Families</h2>
+        <p class="section-desc">Family-level pricing converts one adult sale into a family sale. Prices are model assumptions (<span class="w w5">W5</span>) unless marked from the live site (<span class="w w1">W1</span>).</p>
+      </div>
+      <div class="package-grid">
+        <article class="glow-card package-card featured" data-reveal data-tilt style="--i:0">
+          <span class="package-badge"><i class="fas fa-star"></i> Most popular</span>
+          <h3>Family Two-Tank</h3>
+          <div class="package-price"><span class="currency">$</span><span class="amount">480</span><span class="period">flat</span></div>
+          <p class="package-desc">2 adults + 2 kids, two guided dives at different sites, full equipment, surface interval with fruit, marine-park fees included.</p>
+          <ul class="mini-list">
+            <li><i class="fas fa-check"></i> 2 guided dives</li>
+            <li><i class="fas fa-check"></i> Full equipment</li>
+            <li><i class="fas fa-check"></i> Fruit &amp; surface interval</li>
+            <li><i class="fas fa-check"></i> Marine-park fees</li>
+          </ul>
+          <div class="package-save">Save ~$120 vs. 4 &times; $150 individual dives</div>
+          <a href="#contact" class="btn btn-primary btn-full">Book Family Two-Tank</a>
+        </article>
+        <article class="glow-card package-card" data-reveal data-tilt style="--i:1">
+          <h3>Family Discover Scuba</h3>
+          <div class="package-price"><span class="currency">$</span><span class="amount">390</span><span class="period">flat</span></div>
+          <p class="package-desc">2 adults + 2 kids, pool/classroom session plus one open-water dive each. No certification needed.</p>
+          <ul class="mini-list">
+            <li><i class="fas fa-check"></i> Pool + classroom</li>
+            <li><i class="fas fa-check"></i> 1 open-water dive each</li>
+            <li><i class="fas fa-check"></i> All equipment</li>
+            <li><i class="fas fa-check"></i> Discover Scuba cert.</li>
+          </ul>
+          <div class="package-save">Save ~$110 vs. 4 &times; $125 individual</div>
+          <a href="#contact" class="btn btn-ghost btn-full">Book Family Discover Scuba</a>
+        </article>
+        <article class="glow-card package-card" data-reveal data-tilt style="--i:2">
+          <h3>Certificate Celebration</h3>
+          <div class="package-price"><span class="currency">$</span><span class="amount">45</span><span class="period">per child</span></div>
+          <p class="package-desc">When a child certifies: a framed certificate, a celebration photo, and the instructor-signed logbook moment &mdash; inspired by the CTV News story.</p>
+          <ul class="mini-list">
+            <li><i class="fas fa-check"></i> Framed certificate</li>
+            <li><i class="fas fa-check"></i> Celebration photo</li>
+            <li><i class="fas fa-check"></i> Signed logbook</li>
+            <li><i class="fas fa-check"></i> Family keepsake</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-full">Add Celebration</a>
+        </article>
+        <article class="glow-card package-card" data-reveal data-tilt style="--i:3">
+          <h3>Snorkelling Add-On</h3>
+          <div class="package-price"><span class="currency">$</span><span class="amount">35</span><span class="period">/ person</span></div>
+          <p class="package-desc">For non-diving family members. Same boat trip as the divers &mdash; snorkel the same shallow reef site together.</p>
+          <ul class="mini-list">
+            <li><i class="fas fa-check"></i> Same boat as divers</li>
+            <li><i class="fas fa-check"></i> Shallow reef site</li>
+            <li><i class="fas fa-check"></i> Mask, fins, snorkel</li>
+            <li><i class="fas fa-check"></i> Guide included</li>
+          </ul>
+          <a href="#contact" class="btn btn-ghost btn-full">Add Snorkelling</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVING REEF GALLERY ============ -->
+  <section class="section section-reef" id="reef">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">The Living Reef</span>
+        <h2 class="section-title">Field Notes from the E: Drive</h2>
+        <p class="section-desc">Real frames from the family&rsquo;s own dive archive &mdash; selected automatically for sharpness and colour, then graded for the web. Tap any frame to view it full-size.</p>
+      </div>
+
+      <div class="gallery" id="gallery">
+        <button class="gallery-item wide" data-full="images/gallery/gallery-01.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-01.jpg" alt="Underwater field photograph, Soufrière Bay (1)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+        <button class="gallery-item" data-full="images/gallery/gallery-02.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-02.jpg" alt="Underwater field photograph, Soufrière Bay (2)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+        <button class="gallery-item" data-full="images/gallery/gallery-03.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-03.jpg" alt="Underwater field photograph, Soufrière Bay (3)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+        <button class="gallery-item tall" data-full="images/gallery/gallery-04.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-04.jpg" alt="Underwater field photograph, Soufrière Bay (4)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+        <button class="gallery-item" data-full="images/gallery/gallery-05.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-05.jpg" alt="Underwater field photograph, Soufrière Bay (5)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+        <button class="gallery-item" data-full="images/gallery/gallery-06.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-06.jpg" alt="Underwater field photograph, Soufrière Bay (6)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+        <button class="gallery-item wide" data-full="images/gallery/gallery-07.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-07.jpg" alt="Underwater field photograph, Soufrière Bay (7)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+        <button class="gallery-item" data-full="images/gallery/gallery-08.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-08.jpg" alt="Underwater field photograph, Soufrière Bay (8)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+        <button class="gallery-item" data-full="images/gallery/gallery-09.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-09.jpg" alt="Underwater field photograph, Soufrière Bay (9)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+        <button class="gallery-item" data-full="images/gallery/gallery-10.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-10.jpg" alt="Underwater field photograph, Soufrière Bay (10)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+        <button class="gallery-item" data-full="images/gallery/gallery-11.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-11.jpg" alt="Underwater field photograph, Soufrière Bay (11)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+        <button class="gallery-item" data-full="images/gallery/gallery-12.jpg" data-caption="Soufrière Bay, St. Lucia — from the AADivers E: drive" data-reveal>
+          <img src="images/gallery/gallery-12.jpg" alt="Underwater field photograph, Soufrière Bay (12)" loading="lazy" decoding="async" />
+          <span class="gallery-hover"><i class="fas fa-expand"></i></span>
+        </button>
+      </div>
+      <p class="evidence-note subtle" data-reveal><i class="fas fa-circle-info"></i> Selection is algorithmic (sharpness, colour, contrast, de-duplication) &mdash; not yet human-curated. Originals remain on the owner&rsquo;s E: drive.</p>
+    </div>
+  </section>
+
+  <!-- ============ CALCULATOR ============ -->
+  <section class="section section-calc" id="calculator">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">Family Cost Calculator</span>
+        <h2 class="section-title">Estimate Your Family&rsquo;s Dive Day</h2>
+        <p class="section-desc">An illustrative model (<span class="w w5">W5</span> assumptions). Replace with operator actuals before use.</p>
+      </div>
+      <div class="glow-card calc-card" data-reveal>
+        <div class="calc-controls">
+          <div class="calc-field">
+            <label for="calcAdults">Adults <span>certified or learning</span></label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="-1" data-target="calcAdults" aria-label="Fewer adults">&minus;</button>
+              <input type="number" id="calcAdults" value="2" min="0" max="12" inputmode="numeric" />
+              <button type="button" class="step-btn" data-step="1" data-target="calcAdults" aria-label="More adults">+</button>
+            </div>
+          </div>
+          <div class="calc-field">
+            <label for="calcKids">Kids <span>age 8&ndash;14</span></label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="-1" data-target="calcKids" aria-label="Fewer kids">&minus;</button>
+              <input type="number" id="calcKids" value="2" min="0" max="12" inputmode="numeric" />
+              <button type="button" class="step-btn" data-step="1" data-target="calcKids" aria-label="More kids">+</button>
+            </div>
+          </div>
+          <div class="calc-field">
+            <label for="calcSnorkel">Non-divers <span>snorkelling</span></label>
+            <div class="stepper">
+              <button type="button" class="step-btn" data-step="-1" data-target="calcSnorkel" aria-label="Fewer snorkellers">&minus;</button>
+              <input type="number" id="calcSnorkel" value="0" min="0" max="12" inputmode="numeric" />
+              <button type="button" class="step-btn" data-step="1" data-target="calcSnorkel" aria-label="More snorkellers">+</button>
+            </div>
+          </div>
+          <div class="calc-field">
+            <label for="calcPackage">Family package</label>
+            <select id="calcPackage">
+              <option value="two-tank">Family Two-Tank &mdash; $480</option>
+              <option value="discover">Family Discover Scuba &mdash; $390</option>
+            </select>
+          </div>
+          <div class="calc-field toggle-field">
+            <label for="calcCeleb">Certificate celebration</label>
+            <label class="switch">
+              <input type="checkbox" id="calcCeleb" />
+              <span class="slider"></span>
+              <span class="switch-text">+$45 per certifying kid</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="calc-result" aria-live="polite">
+          <span class="calc-eyebrow">Estimated family total</span>
+          <div class="calc-total">$<span id="calcTotal">0</span></div>
+          <div class="calc-meta"><span id="calcPerPerson">$0</span> per person &middot; <span id="calcHeads">0</span> divers/snorkellers</div>
+          <ul class="calc-breakdown" id="calcBreakdown"></ul>
+          <p class="calc-note">Illustrative only. Adults beyond a full family unit are priced as individual Discover ($125) and kids as Bubblemaker ($60); snorkellers $35; celebration $45/certifying kid.</p>
+          <a href="#contact" class="btn btn-primary btn-full">Reserve This Day</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="section section-team" id="team">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">Family-Run Since 2002</span>
+        <h2 class="section-title">The Nathaniel Family</h2>
+        <p class="section-desc">Founded by brothers Chester and Cuthbert Nathaniel. A family-run PADI 5-Star center that treats every guest like family.</p>
+      </div>
+      <div class="team-grid">
+        <article class="glow-card team-card" data-reveal data-tilt style="--i:0">
+          <div class="team-photo"><img src="images/559e22b95_ChesterNathonielsProHeadshot.webp" alt="Chester Nathaniel" loading="lazy" /></div>
+          <h3>Chester Nathaniel</h3>
+          <p class="team-role">Owner &amp; PADI Instructor</p>
+          <p class="team-desc">Marine-biology background; knows every reef, turtle, and current in Soufrière Bay.</p>
+        </article>
+        <article class="glow-card team-card" data-reveal data-tilt style="--i:1">
+          <div class="team-photo"><img src="images/ace0e44b5_CuthbertNathonielsProHeadshot.webp" alt="Cuthbert Nathaniel" loading="lazy" /></div>
+          <h3>Cuthbert Nathaniel</h3>
+          <p class="team-role">Co-founder &amp; Dive Professional</p>
+          <p class="team-desc">Co-built the family business; keeps the boats, the gear, and the smiles running.</p>
+        </article>
+        <article class="glow-card team-card" data-reveal data-tilt style="--i:2">
+          <div class="team-photo"><img src="images/opt/team-captain.jpg" alt="Captain Chili" loading="lazy" /></div>
+          <h3>Captain Chili</h3>
+          <p class="team-role">Boat Captain &amp; Dive Guide</p>
+          <p class="team-desc">Reads every current; keeps guests smiling above water and safe below.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section-contact" id="contact">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="section-tag">Plan Your Family Dive</span>
+        <h2 class="section-title">Book Your Family Experience</h2>
+        <p class="section-desc">Tell us who&rsquo;s coming and what they dream of seeing. We&rsquo;ll shape the day around the whole family.</p>
+      </div>
+
+      <div class="conditions" data-reveal aria-label="Typical dive conditions (illustrative)">
+        <div class="condition"><i class="fas fa-temperature-half"></i><strong>~27&deg;C</strong><span>Water</span></div>
+        <div class="condition"><i class="fas fa-eye"></i><strong>20&ndash;30&nbsp;m</strong><span>Visibility</span></div>
+        <div class="condition"><i class="fas fa-water"></i><strong>3&ndash;18&nbsp;m</strong><span>Reef depth</span></div>
+        <div class="condition"><i class="fas fa-sun"></i><strong>Year-round</strong><span>Dive season</span></div>
+        <span class="condition-flag">Illustrative</span>
+      </div>
+
+      <div class="contact-grid">
+        <div class="glow-card contact-info">
+          <h3 class="contact-title">Find us on the bay</h3>
+          <p><i class="fas fa-phone"></i> <a href="tel:+17584851317">+1 (758) 485-1317</a></p>
+          <p><i class="fab fa-whatsapp"></i> <a href="tel:+17584595599">+1 (758) 459-5599</a> <span class="muted">(WhatsApp)</span></p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:info@aadivers.net">info@aadivers.net</a></p>
+          <p><i class="fas fa-map-marker-alt"></i> Hummingbird Beach, Mamin, Soufrière, St. Lucia</p>
+          <p><i class="fas fa-clock"></i> 8:15&nbsp;AM morning &bull; 5:45&nbsp;PM evening &bull; Closed Saturdays</p>
+          <div class="contact-social">
+            <a href="https://actionadventuredivers-beep.github.io/aadivers/" target="_blank" rel="noopener" aria-label="Live site"><i class="fas fa-globe"></i></a>
+            <a href="https://www.youtube.com/watch?v=Ob2ofAxC6RA" target="_blank" rel="noopener" aria-label="Inspiration video"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="glow-card contact-form">
+          <form id="inquiryForm" novalidate>
+            <div class="form-row">
+              <input type="text" name="name" placeholder="Your name" required aria-label="Your name" />
+              <input type="email" name="email" placeholder="Email" required aria-label="Email" />
+            </div>
+            <div class="form-row">
+              <input type="number" name="adults" placeholder="Adults" min="0" aria-label="Adults" />
+              <input type="number" name="kids" placeholder="Kids (8&ndash;14)" min="0" aria-label="Kids age 8 to 14" />
+            </div>
+            <select name="interest" aria-label="Interested in">
+              <option value="" disabled selected>Interested in&hellip;</option>
+              <option>Family Two-Tank Package</option>
+              <option>Family Discover Scuba</option>
+              <option>Junior Programs</option>
+              <option>Certificate Celebration</option>
+              <option>Snorkelling Add-On</option>
+            </select>
+            <textarea name="message" placeholder="Questions or special requests" aria-label="Your message"></textarea>
+            <button type="submit" class="btn btn-primary btn-full" data-magnetic>Send Inquiry <i class="fas fa-paper-plane"></i></button>
+          </form>
+          <p class="form-note"><i class="fas fa-lock"></i> Demo form &mdash; submits nowhere and sends no data. On the live site this goes to the AADivers booking form.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,50 C240,10 480,10 720,45 C960,80 1200,80 1440,40 L1440,90 L0,90 Z"></path></svg>
+    </div>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="images/logo1.jpeg" alt="Action Adventure Divers" class="footer-logo" />
+          <div>
+            <div class="footer-name">Action Adventure Divers</div>
+            <div class="footer-tagline">Family-run PADI 5-Star Dive Center &bull; Soufrière, St. Lucia &bull; Since 2002</div>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#family">Family Model</a>
+          <a href="#junior">Junior Programs</a>
+          <a href="#packages">Packages</a>
+          <a href="#reef">Living Reef</a>
+          <a href="#contact">Book</a>
+        </nav>
+      </div>
+
+      <details class="evidence-panel">
+        <summary><i class="fas fa-book-open"></i> Evidence &amp; assumptions</summary>
+        <p><strong>Demo model.</strong> This is a local demonstration of a family-based business concept, not the live business site. Hero footage and section photos come from the divers&rsquo; own E: drive; brand graphics come from the live AADivers site.</p>
+        <p>Warrant: site prices/ages = <span class="w w1">W1</span> (live site, 2026-12-13); PADI Bubblemaker/Seal Team = <span class="w w1">W1</span> (padi.com); Junior Open Water = <span class="w w3">W3</span>; family prices and calculator figures = <span class="w w5">W5</span> (assumptions). Dive-condition figures are illustrative. Gallery selection is algorithmic, not human-curated.</p>
+      </details>
+
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Action Adventure Divers &mdash; demonstration model.</span>
+        <a href="#home" class="back-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i> Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/calculator.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
