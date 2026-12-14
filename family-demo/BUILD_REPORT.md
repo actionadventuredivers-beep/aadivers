@@ -1,7 +1,7 @@
 # BUILD REPORT — AADivers Family-Concept Demo Website
 
 **Deliverable:** `solutions/aadivers-family-demo/` — self-contained local HTML/CSS/JS demo site
-**Pass:** v2.2 — immersive "bells & whistles" upgrade + original hero motion parity · **Date:** 2026-12-13
+**Pass:** v2.3 — mobile layout repair + responsive verification · **Date:** 2026-12-13
 **Target (live):** https://actionadventuredivers-beep.github.io/aadivers/
 
 ---
@@ -45,6 +45,31 @@ warrant labels (W1/W3/W5), the "demo form submits nowhere" note, and a collapsib
 
 ---
 
+## v2.3 — Mobile layout repair
+
+The first mobile audit found the page was **537 px wide inside a 360 px viewport**, so
+mobile Chrome/Edge scaled the whole page down (`visualViewport.scale 0.714`). Root cause:
+`.evidence-note` was a flex container, so its inline W1/W3/W5 badges became non-wrapping
+flex items and forced the page wider than the viewport.
+
+Fixes:
+- `.evidence-note` is now block-level with an absolutely positioned icon and left padding;
+  the warrant badges stay inline and wrap with the text.
+- At ≤900 px the hero is a column, so `.hero-controls` stacks below the hero copy rather
+  than sitting beside it as a second flex item.
+- Calculator grid children get `min-width: 0`; at ≤600 px the control/result padding is
+  reduced so both sections fit inside the card instead of being clipped.
+- Mobile primary controls have at least a 44 px height; contact and footer links use
+  44 px-tall hit areas.
+- Removed the empty `src=""` from `#lbImg`; the lightbox sets its source only when opened.
+
+Verified at 360, 390, 430, 768, and 1440 px: no horizontal overflow, no clipped text, all
+17 content images load after scrolling, both videos play, 38/38 reveal elements appear,
+and the nav toggle, calculator stepper, and gallery lightbox work without re-introducing
+horizontal overflow.
+
+---
+
 ## E: drive asset provenance
 
 | Output | Source on E: | Notes |
@@ -74,11 +99,12 @@ Source→output mapping is preserved in the working manifest.
 | Hero motion layer | **Executed** | CDP confirmed 4 `.light-beam` nodes and 2 `.hero-glow` nodes; computed animations `heroBeamSway` / `heroGlowBreathe`; simulated pointer moved `--hero-x/y` to 84.3%/16.3% and video transform to translate(-4.1px, 3px) |
 | Reduced-motion behavior | **Executed** | Emulated `prefers-reduced-motion: reduce`: video stayed `display:block`, `paused:false`, currentTime advanced; beam/glow animations computed `none` |
 | Images | **Executed** | All JPEG/WebP decode & `verify()` clean (Pillow) |
-| `css/style.css` | **Executed** | 374 `{` / 374 `}`, balanced |
+| `css/style.css` | **Executed** | 875 lines; 402 `{` / 402 `}`, balanced |
 | Hero motion (v2.1) | **Executed / Reasoned** | Reduced-motion CSS no longer hides `.hero-video`/`.band-video` (now `display:block`, static transform only); normal and `--force-prefers-reduced-motion` headless renders both 1.5 MB with near-identical hero-region variance. Actual media playback is **Reasoned**, not observed in headless |
-| Reveal / tilt interaction | **Reasoned** | Reveal moved to the independent `translate` property to avoid clobbering the glass-card `transform`; not interaction-tested in a live browser |
-| Responsive breakpoints | **Reasoned** | 1100 / 900 / 600 px rules written; not device-tested |
-| WebAudio, lightbox, steppers, confetti | **Reasoned** | Standard APIs with feature guards & reduced-motion fallbacks; not click-tested |
+| Reveal interaction | **Executed** | At 360 px after a full scroll: 38/38 `[data-reveal]` elements had opacity 1 |
+| Responsive breakpoints | **Executed** | CDP/headless Edge at 360×844, 390×844, 430×844, 768×1024, 1440×1000: `scrollWidth == clientWidth`, no clipped text, no content overflow; visual viewport scale 1.0 at mobile widths |
+| Mobile controls (v2.3) | **Executed** | 360 px: nav toggle 44×44, ambient toggle 44 px high, social icons 44×44; nav toggle opens with `aria-expanded=true`; calculator total changed 480→605; gallery lightbox opened and loaded `gallery-01.jpg`; no horizontal overflow in any state |
+| WebAudio, confetti | **Reasoned** | Standard APIs with feature guards & reduced-motion fallbacks; not click-tested |
 
 **Asset weight added:** gallery 4.4 MB (12) · optimized images 1.2 MB (7) ·
 reef poster 363 KB · reef loop 4.0 MB.
@@ -91,8 +117,9 @@ reef poster 363 KB · reef loop 4.0 MB.
   viewed, so gallery selection is metric-based, **not** a human aesthetic judgment. A person
   should glance at the 12 frames and swap any that aren't representative; originals remain on
   the E: drive.
-- **No human visual sign-off.** Verification is a headless render + pixel statistics; it
-  proves the page paints real content, not that every pixel looks right.
+- **No human visual sign-off.** Verification is a headless render + layout/media/DOM
+  measurements; it proves the page fits and behaves, not that every pixel looks right.
+  No physical-device test was available.
 - **External dependencies:** Google Fonts and Font Awesome load from CDNs, so type/icons
   need a connection; system fallbacks are set. All media is local.
 - **Local-only:** the site runs from `file://`; the form, audio, and lightbox are client-side.
@@ -115,8 +142,8 @@ reef poster 363 KB · reef loop 4.0 MB.
 ## Files
 
 ```
-index.html                 rebuilt
-css/style.css              rebuilt (immersive theme, ~900 lines)
+index.html                 rebuilt; v2.3 mobile layout/lightbox fixes
+css/style.css              rebuilt (immersive theme, 875 lines, mobile rules)
 js/main.js                 new — interactions
 js/calculator.js           rebuilt — transparent model
 images/gallery/*.jpg       12 new

@@ -562,11 +562,12 @@ body.has-pointer .cursor-glow { opacity: 1; }
   position: absolute; left: 0; top: 0.08em; color: var(--aqua); font-size: 0.74rem;
 }
 .evidence-note {
-  margin-top: 26px; padding: 16px 20px; border-radius: var(--radius-sm);
+  position: relative;
+  margin-top: 26px; padding: 16px 20px 16px 46px; border-radius: var(--radius-sm);
   background: rgba(242, 193, 78, 0.07); border-left: 3px solid var(--gold);
-  color: var(--muted); font-size: 0.85rem; display: flex; gap: 10px; align-items: flex-start;
+  color: var(--muted); font-size: 0.85rem; display: block;
 }
-.evidence-note i { color: var(--gold); margin-top: 2px; }
+.evidence-note i { position: absolute; left: 20px; top: 18px; color: var(--gold); margin-top: 0; }
 .evidence-note.subtle { background: rgba(70, 230, 255, 0.05); border-left-color: var(--aqua); }
 .evidence-note.subtle i { color: var(--aqua); }
 
@@ -619,6 +620,7 @@ body.has-pointer .cursor-glow { opacity: 1; }
 
 /* ---------- Calculator ---------- */
 .calc-card { display: grid; grid-template-columns: 1fr 380px; gap: 0; padding: 0; overflow: hidden; }
+.calc-card > * { min-width: 0; }
 .calc-controls { padding: 36px; display: flex; flex-direction: column; gap: 20px; }
 .calc-field { display: flex; flex-direction: column; gap: 8px; }
 .calc-field > label { font-size: 0.9rem; font-weight: 600; color: var(--foam); }
@@ -815,8 +817,8 @@ html.js .team-card[data-reveal].in { animation-delay: calc(var(--i, 0) * 90ms); 
   .calc-card { grid-template-columns: 1fr; }
   .calc-result { border-left: none; border-top: 1px solid var(--line); }
   .contact-grid { grid-template-columns: 1fr; }
-  .hero { min-height: 92vh; padding: 100px 0 120px; }
-  .hero-controls { position: static; margin-top: 34px; padding: 0 24px; }
+  .hero { min-height: 92vh; padding: 100px 0 120px; flex-direction: column; align-items: stretch; justify-content: center; }
+  .hero-controls { position: static; align-self: stretch; margin-top: 34px; padding: 0 24px; }
   .hero-scroll { display: none; }
   .nav-links {
     position: fixed; inset: 70px 0 auto 0; flex-direction: column; gap: 0;
@@ -829,7 +831,8 @@ html.js .team-card[data-reveal].in { animation-delay: calc(var(--i, 0) * 90ms); 
   .nav-links li { width: 100%; }
   .nav-links a { display: block; padding: 12px 0; font-size: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); }
   .nav-cta { display: inline-block; margin-top: 10px; text-align: center; }
-  .nav-toggle { display: block; }
+  .nav-toggle { display: block; min-width: 44px; min-height: 44px; padding: 9px 6px; }
+  .ambient-toggle, .btn-small { min-height: 44px; }
   .conditions { border-radius: 20px; }
 }
 @media (max-width: 600px) {
@@ -840,9 +843,15 @@ html.js .team-card[data-reveal].in { animation-delay: calc(var(--i, 0) * 90ms); 
   .gallery-item.wide { grid-column: span 2; }
   .gallery-item.tall { grid-row: span 1; }
   .package-grid { grid-template-columns: 1fr; }
+  .calc-controls { padding: 26px 18px; }
+  .calc-result { padding: 28px 18px; }
   .form-row { grid-template-columns: 1fr; }
   .motivation { flex-direction: column; }
   .hero-subtitle { font-size: 0.98rem; }
+  .demo-live, .nav-logo, .hero-scroll, .contact-info p a, .footer-links a, .back-top { min-height: 44px; }
+  .demo-live, .contact-info p a, .footer-links a { display: inline-flex; align-items: center; }
+  .footer-links { gap: 4px 20px; }
+  .contact-social a { width: 44px; height: 44px; }
   .lb-prev { left: 8px; } .lb-next { right: 8px; }
   .lb-btn { width: 44px; height: 44px; }
   .footer-top { flex-direction: column; align-items: flex-start; }
