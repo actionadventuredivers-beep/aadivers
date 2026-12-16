@@ -104,7 +104,7 @@ Current domain: **aadivers.net**
 |-------|-------|
 | Business | Action Adventure Divers |
 | Founded | 2002 |
-| Owners | Chester & Cuthbert Nathaniel |
+| Owners | Chester & Cuthbert Nathoniel |
 | Location | Hummingbird Beach, Soufrière, St. Lucia |
 | Phone | +1 (758) 485-1317 / +1 (758) 459-5599 |
 | Email | info@aadivers.net |
@@ -133,3 +133,4 @@ Current domain: **aadivers.net**
 | Fairlyland | Beginner | Reef |
 | Chester's Fave | Intermediate | Wall/Drift |
 | Chili's Fave | Advanced | Drift/Wall |
+
