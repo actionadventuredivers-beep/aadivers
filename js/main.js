@@ -188,6 +188,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // ============ FAMILY PROMO (elegant, once per session) ============
+  (function initFamilyPromo() {
+    const promo = document.getElementById('familyPromo');
+    if (!promo) return;
+    const dismissBtn = promo.querySelector('.family-promo__dismiss');
+    const forcePromo = new URLSearchParams(window.location.search).get('promo') === '1';
+    try {
+      if (!forcePromo && sessionStorage.getItem('aadFamilyPromoDismissed') === '1') return;
+    } catch (e) { /* ignore */ }
+    const showPromo = () => {
+      promo.classList.add('is-visible');
+      promo.setAttribute('aria-hidden', 'false');
+    };
+    const hidePromo = () => {
+      promo.classList.remove('is-visible');
+      promo.setAttribute('aria-hidden', 'true');
+      try { sessionStorage.setItem('aadFamilyPromoDismissed', '1'); } catch (e) { /* ignore */ }
+    };
+    if (dismissBtn) dismissBtn.addEventListener('click', hidePromo);
+    if (forcePromo) showPromo();
+    else setTimeout(showPromo, 6500);
+  })();
+
   // ============ NAVIGATION ============
   const navbar = document.getElementById('navbar');
   const navToggle = document.getElementById('navToggle');
