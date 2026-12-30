@@ -400,10 +400,21 @@
     );
   }
 
+  function endsWithContact(t) {
+    var re = new RegExp(CONTACT_RE.source, 'gi'), m, last = null;
+    while ((m = re.exec(t))) last = m;
+    if (!last) return false;
+    var after = t.slice(last.index + last[0].length);
+    if (after.length > 160) return false; // contact was mentioned earlier, not as the closing
+    if (after.indexOf('?') > -1) return false; // the reply closes with a question instead
+    return true;
+  }
+
   function withSignoff(text) {
     var t = String(text || '').replace(/\s+$/, '');
     if (!t) return t;
-    if (CONTACT_RE.test(t)) return t; // the reply already gives the contact details
+    // Skip only when the reply's own closing sentence already gives the contact details.
+    if (endsWithContact(t)) return t;
     return t + '\n\n' + signoff();
   }
 
