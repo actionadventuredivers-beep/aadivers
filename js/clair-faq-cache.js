@@ -10,6 +10,10 @@
 (function () {
   'use strict';
 
+  // Group size is an average, not a hard cap
+  var GROUP_SIZE_ANSWER =
+    'On average we take about **6 divers per guide**, though it varies with the trip and the site. For a firm number for your dates, message the team on WhatsApp **+1 (758) 485-1317**.';
+
   // Verified FAQ answers - SOURCE OF TRUTH for pricing and policies
   // These answers bypass the LLM entirely for guaranteed accuracy
   var FAQ_CACHE = {
@@ -92,6 +96,48 @@
       answer: 'Only a doctor can give dive clearance. Complete our medical questionnaire. Conditions requiring physician approval: asthma, heart conditions, diabetes, epilepsy, pregnancy, ear/sinus issues, recent surgery, medications. Consult a dive medicine specialist.',
       tokens: 0,
       category: 'medical'
+    },
+
+    // ========== GROUP SIZE (average per guide) ==========
+    'how many persons can be on one dive': {
+      answer: GROUP_SIZE_ANSWER,
+      tokens: 0,
+      category: 'group'
+    },
+    'how many people can be on one dive': {
+      answer: GROUP_SIZE_ANSWER,
+      tokens: 0,
+      category: 'group'
+    },
+    'how many divers per guide': {
+      answer: GROUP_SIZE_ANSWER,
+      tokens: 0,
+      category: 'group'
+    },
+    'how many divers per boat': {
+      answer: GROUP_SIZE_ANSWER,
+      tokens: 0,
+      category: 'group'
+    },
+    'how many divers at once': {
+      answer: GROUP_SIZE_ANSWER,
+      tokens: 0,
+      category: 'group'
+    },
+    'how many divers at a time': {
+      answer: GROUP_SIZE_ANSWER,
+      tokens: 0,
+      category: 'group'
+    },
+    'how big are the groups': {
+      answer: GROUP_SIZE_ANSWER,
+      tokens: 0,
+      category: 'group'
+    },
+    'group size': {
+      answer: GROUP_SIZE_ANSWER,
+      tokens: 0,
+      category: 'group'
     },
 
     // ========== REFRESHER ==========
