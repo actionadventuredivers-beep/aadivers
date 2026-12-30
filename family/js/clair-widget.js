@@ -150,6 +150,7 @@
     + '.m.u a{color:#04211D}'
     + '.m strong{font-weight:680}'
     + '.m ul{margin:4px 0 2px;padding-left:17px}'
+    + '.m .p+.p,.m .p+ul,.m ul+.p{margin-top:8px}'
     + '.m li{margin:2px 0}'
     + '.m code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.6px;'
     + 'background:rgba(255,255,255,.09);padding:1px 5px;border-radius:5px}'
@@ -289,17 +290,25 @@
       var lines = block.split('\n');
       var buf = [];
       var list = null;
+      function flushBuf() {
+        if (buf.length) { out.push('<div class="p">' + buf.join('<br>') + '</div>'); buf = []; }
+      }
       function flushList() {
         if (list) { out.push('<ul>' + list.join('') + '</ul>'); list = null; }
       }
       lines.forEach(function (line) {
         var bullet = /^\s*[-*•]\s+(.*)$/.exec(line);
-        if (bullet) { if (!list) list = []; list.push('<li>' + inline(bullet[1]) + '</li>'); return; }
+        if (bullet) {
+          flushBuf();
+          if (!list) list = [];
+          list.push('<li>' + inline(bullet[1]) + '</li>');
+          return;
+        }
         flushList();
         buf.push(inline(line));
       });
+      flushBuf();
       flushList();
-      if (buf.length) out.push(buf.join('<br>'));
     });
     return out.join('');
   }
