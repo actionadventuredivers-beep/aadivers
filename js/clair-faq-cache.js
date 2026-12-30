@@ -217,31 +217,91 @@
       .trim();
   }
 
+  // Words that carry no topical meaning — ignored when comparing a question to a key
+  var STOPWORDS = {
+    a: 1, an: 1, the: 1, is: 1, are: 1, am: 1, was: 1, were: 1, be: 1, been: 1, being: 1,
+    do: 1, does: 1, did: 1, can: 1, could: 1, would: 1, should: 1, will: 1, shall: 1,
+    i: 1, me: 1, my: 1, we: 1, our: 1, us: 1, you: 1, your: 1, they: 1, them: 1, it: 1, its: 1,
+    this: 1, that: 1, these: 1, those: 1, there: 1, here: 1,
+    to: 1, of: 1, in: 1, on: 1, at: 1, for: 1, from: 1, by: 1, with: 1, about: 1, as: 1,
+    into: 1, if: 1, or: 1, and: 1, but: 1, so: 1, than: 1, then: 1,
+    have: 1, has: 1, had: 1, get: 1, got: 1, go: 1, going: 1, any: 1, some: 1,
+    much: 1, many: 1, how: 1, what: 1, when: 1, where: 1, which: 1, who: 1, why: 1,
+    please: 1, tell: 1, know: 1, need: 1, want: 1, like: 1, just: 1, really: 1, also: 1,
+    more: 1, most: 1, very: 1, too: 1, offer: 1, provide: 1
+  };
+
+  // Very light stemming so "dives"/"dive", "years"/"year", "sites"/"site" compare equal
+  function stem(w) {
+    if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+    if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1);
+    return w;
+  }
+
+  // Split into meaningful, stemmed tokens (apostrophes removed: "haven't" -> "havent")
+  function tokenize(text) {
+    var out = [];
+    String(text || '')
+      .toLowerCase()
+      .replace(/['\u2019]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .split(' ')
+      .forEach(function (w) {
+        if (!w || STOPWORDS[w]) return;
+        w = stem(w);
+        if (w && out.indexOf(w) === -1) out.push(w);
+      });
+    return out;
+  }
+
+  // Pre-tokenize the keys once
+  var KEY_TOKENS = {};
+  Object.keys(FAQ_CACHE).forEach(function (key) {
+    KEY_TOKENS[key] = tokenize(key);
+  });
+
   // Find best FAQ match
   function findMatch(question) {
     var norm = normalize(question);
-    
+
     // Exact key match first
     if (FAQ_CACHE[norm]) return FAQ_CACHE[norm];
-    
-    // Partial match - check if question contains key phrases
+
+    var qTokens = tokenize(question);
+    if (!qTokens.length) return null;
+
     var bestMatch = null;
-    var bestScore = 0;
-    
-    Object.keys(FAQ_CACHE).forEach(function(key) {
-      var keywords = key.split(' ');
-      var score = 0;
-      keywords.forEach(function(kw) {
-        if (norm.indexOf(kw) > -1) score += kw.length;
+    var bestMatched = 0;
+    var bestCoverage = 0;
+
+    Object.keys(FAQ_CACHE).forEach(function (key) {
+      var kTokens = KEY_TOKENS[key];
+      if (!kTokens.length) return; // key made only of stopwords: exact match only
+
+      var matched = 0;
+      kTokens.forEach(function (kw) {
+        if (qTokens.indexOf(kw) > -1) matched += 1;
       });
-      if (score > bestScore) {
-        bestScore = score;
+      if (!matched) return;
+
+      var coverage = matched / kTokens.length;
+
+      // A single-word key only matches when the question is about that word alone.
+      if (kTokens.length === 1) {
+        if (matched !== 1 || qTokens.length > 2) return;
+      } else {
+        // Multi-word keys must be mostly covered, not just share a word like "dive".
+        if (matched < 2 || coverage < 0.66) return;
+      }
+
+      if (matched > bestMatched || (matched === bestMatched && coverage > bestCoverage)) {
+        bestMatched = matched;
+        bestCoverage = coverage;
         bestMatch = FAQ_CACHE[key];
       }
     });
-    
-    // Require minimum score for partial match
-    return bestScore > 8 ? bestMatch : null;
+
+    return bestMatch;
   }
 
   // Public API
