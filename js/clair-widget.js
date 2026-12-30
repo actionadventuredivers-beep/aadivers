@@ -389,6 +389,24 @@
     return null;
   }
 
+  // ---- Contact sign-off: every LLM reply ends with a warm invitation to get in touch ----
+  var CONTACT_RE = /485[\s.\-]?1317|459[\s.\-]?5599|info@aadivers\.net/i;
+
+  function signoff() {
+    return (
+      'Still have a question? Chester and the crew are always happy to help — ' +
+      'WhatsApp or call **' + CFG.contact.phone + '**, or email **' + CFG.contact.email + '**. ' +
+      'We usually reply within about two hours on business days (closed Saturdays).'
+    );
+  }
+
+  function withSignoff(text) {
+    var t = String(text || '').replace(/\s+$/, '');
+    if (!t) return t;
+    if (CONTACT_RE.test(t)) return t; // the reply already gives the contact details
+    return t + '\n\n' + signoff();
+  }
+
   // ---- Transport ----
   function sid() {
     try {
@@ -654,6 +672,11 @@
           addMessage('error', "Sorry — I lost that reply. Could you ask again, or reach the team on WhatsApp?");
           addHandoff();
         } else {
+          var full = withSignoff(acc);
+          if (full !== acc) {
+            acc = full;
+            if (node) { node.innerHTML = fmt(acc); scrollDown(); }
+          }
           state.messages.push({ role: 'assistant', content: acc });
           save();
           document.dispatchEvent(new CustomEvent('clair:message', { detail: { role: 'assistant', text: acc } }));
